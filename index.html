@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Player Listings - TeaserFX</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0d0d0d;
+      color: #f0f0f0;
+      margin: 0;
+      padding: 0;
+    }
+    nav {
+      background: #111;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      border-bottom: 2px solid #00e0ff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav a {
+      color: #f0f0f0;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #00e0ff;
+    }
+    header {
+      background: linear-gradient(135deg, #00e0ff, #0066ff);
+      padding: 40px 20px;
+      text-align: center;
+      color: white;
+      border-bottom: 4px solid #00e0ff;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+    header p {
+      margin: 10px 0 0;
+      font-size: 1.2em;
+      opacity: 0.9;
+    }
+    .rules {
+      background: #1a1a1a;
+      padding: 15px;
+      margin: 20px;
+      border-left: 5px solid #ff4444;
+      border-radius: 8px;
+    }
+    h2 {
+      text-align: center;
+      color: #00e0ff;
+      margin: 30px 0 20px;
+    }
+    .listing-form, .filters {
+      background: #1a1a1a;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 12px;
+      max-width: 600px;
+      box-shadow: 0 0 10px rgba(0, 224, 255, 0.3);
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 15px;
+      font-size: 1em;
+    }
+    input, select, textarea {
+      background: #111;
+      color: white;
+    }
+    button {
+      background: linear-gradient(135deg, #00e0ff, #0066ff);
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: linear-gradient(135deg, #0066ff, #00e0ff);
+    }
+    .listing-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .listing-card {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 224, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .listing-card h3 {
+      margin-top: 0;
+      color: #00e0ff;
+    }
+    .chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8em;
+      background: #00e0ff;
+      color: black;
+      margin-right: 5px;
+    }
+    .contact-btn {
+      margin-top: 10px;
+      padding: 8px;
+      border: none;
+      border-radius: 8px;
+      background: #00e0ff;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .contact-btn:hover {
+      background: #0066ff;
+      color: white;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9em;
+      background: #111;
+      color: #888;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="https://teaserfx.netlify.app/#home">Home</a>
+    <a href="index.html">Free Fire</a>
+    <a href="bgmi.html">BGMI</a>
+    <a href="listings.html">Community Listings</a>
+  </nav>
+
+  <header>
+    <h1>Community Player Listings</h1>
+    <p>Find teammates, squads & friends – No account sales!</p>
+  </header>
+
+  <div class="rules">
+    ⚠️ <strong>Important:</strong> Do NOT post or ask for passwords or account sales. This page is only for connecting players!
+  </div>
+
+  <h2>Post Your Gamer Profile</h2>
+  <div class="listing-form">
+    <label for="username">Username</label>
+    <input type="text" id="username" placeholder="Enter your gamer name" />
+
+    <label for="game">Game</label>
+    <select id="game">
+      <option value="Free Fire">Free Fire</option>
+      <option value="BGMI">BGMI</option>
+    </select>
+
+    <label for="rank">Rank / Level</label>
+    <input type="text" id="rank" placeholder="Your rank (e.g. Diamond, Ace)" />
+
+    <label for="region">Region</label>
+    <input type="text" id="region" placeholder="Your region/server" />
+
+    <label for="contact">Contact</label>
+    <input type="text" id="contact" placeholder="Email, Discord ID, etc." />
+
+    <button onclick="addListing()">Post Listing</button>
+  </div>
+
+  <h2>Find Players</h2>
+  <div class="filters">
+    <input type="text" id="search" placeholder="Search by username or rank..." oninput="renderListings()" />
+    <select id="filterGame" onchange="renderListings()">
+      <option value="all">All Games</option>
+      <option value="Free Fire">Free Fire</option>
+      <option value="BGMI">BGMI</option>
+    </select>
+  </div>
+
+  <div class="listing-container" id="listingContainer"></div>
+
+  <footer>
+    &copy; 2025 TeaserFX Community. All rights reserved.
+  </footer>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-analytics.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
+
+    // Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyDGk_mqVydapDaN8T89ndUJPYYlF8rGP-k",
+      authDomain: "akshat-edc9e.firebaseapp.com",
+      projectId: "akshat-edc9e",
+      storageBucket: "akshat-edc9e.firebasestorage.app",
+      messagingSenderId: "972541032349",
+      appId: "1:972541032349:web:e1e6e611038984ff956174",
+      measurementId: "G-J98R4F83E1"
+    };
+
+    // Init
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getFirestore(app);
+
+    // Add new listing
+    async function addListing() {
+      const username = document.getElementById('username').value.trim();
+      const game = document.getElementById('game').value;
+      const rank = document.getElementById('rank').value.trim();
+      const region = document.getElementById('region').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+
+      if (!username || !contact) {
+        alert("Username and Contact are required!");
+        return;
+      }
+
+      await addDoc(collection(db, "listings"), {
+        username, game, rank, region, contact,
+        createdAt: new Date()
+      });
+
+      document.getElementById('username').value = "";
+      document.getElementById('rank').value = "";
+      document.getElementById('region').value = "";
+      document.getElementById('contact').value = "";
+    }
+
+    // Contact function
+    window.contactPlayer = function(contact) {
+      if (contact.includes("@")) {
+        window.location.href = "mailto:" + contact;
+      } else {
+        alert("Player's Contact: " + contact);
+      }
+    }
+
+    // Render listings with filters + search
+    function renderListings() {
+      const container = document.getElementById('listingContainer');
+      const search = document.getElementById('search').value.toLowerCase();
+      const filterGame = document.getElementById('filterGame').value;
+
+      const q = query(collection(db, "listings"), orderBy("createdAt", "desc"));
+      onSnapshot(q, snapshot => {
+        container.innerHTML = "";
+        snapshot.forEach(doc => {
+          const l = doc.data();
+          if (
+            (filterGame === "all" || l.game === filterGame) &&
+            (l.username.toLowerCase().includes(search) || (l.rank || "").toLowerCase().includes(search))
+          ) {
+            const card = document.createElement("div");
+            card.className = "listing-card";
+            card.innerHTML = `
+              <div>
+                <h3>${l.username}</h3>
+                <span class="chip">${l.game}</span>
+                <p><strong>Rank:</strong> ${l.rank || 'N/A'}</p>
+                <p><strong>Region:</strong> ${l.region || 'N/A'}</p>
+              </div>
+              <button class="contact-btn" onclick="contactPlayer('${l.contact}')">Contact</button>
+            `;
+            container.appendChild(card);
+          }
+        });
+      });
+    }
+
+    renderListings();
+  </script>
+</body>
+</html>
